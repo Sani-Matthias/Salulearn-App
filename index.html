@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salulearn App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    main {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-around;
+      background-color: #28a745;
+      color: white;
+      padding: 0.5rem 0;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-item {
+      cursor: pointer;
+      flex: 1;
+      text-align: center;
+    }
+
+    .nav-item.active {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React & Babel CDN for quick prototyping -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function Home() {
+      // example lessons data
+      const lessons = [
+        { id: 1, title: 'Basics of First Aid' },
+        { id: 2, title: 'CPR & Rescue Breathing' },
+        { id: 3, title: 'Treatment for Burns' },
+        { id: 4, title: 'Handling Fractures' }
+      ];
+
+      return (
+        <div>
+          <h1>Home</h1>
+          <p>Your lesson path will appear here.</p>
+          <ul>
+            {lessons.map(l => (
+              <li key={l.id}>{l.title}</li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    function Profile() {
+      return (
+        <div>
+          <h1>Profile</h1>
+          <p>Manage your profile and settings.</p>
+        </div>
+      );
+    }
+
+    function Training() {
+      return (
+        <div>
+          <h1>Training Center</h1>
+          <p>Review and re-learn skills here.</p>
+        </div>
+      );
+    }
+
+    function League() {
+      return (
+        <div>
+          <h1>League</h1>
+          <p>See the leaderboard and compete with others.</p>
+        </div>
+      );
+    }
+
+    function App() {
+      const [active, setActive] = useState('home');
+
+      let page;
+      switch (active) {
+        case 'profile':
+          page = <Profile />;
+          break;
+        case 'training':
+          page = <Training />;
+          break;
+        case 'league':
+          page = <League />;
+          break;
+        default:
+          page = <Home />;
+      }
+
+      return (
+        <>
+          <main>{page}</main>
+          <nav className="navbar">
+            <div
+              className={`nav-item ${active === 'home' ? 'active' : ''}`}
+              onClick={() => setActive('home')}
+            >
+              Home
+            </div>
+            <div
+              className={`nav-item ${active === 'profile' ? 'active' : ''}`}
+              onClick={() => setActive('profile')}
+            >
+              Profile
+            </div>
+            <div
+              className={`nav-item ${active === 'training' ? 'active' : ''}`}
+              onClick={() => setActive('training')}
+            >
+              Training
+            </div>
+            <div
+              className={`nav-item ${active === 'league' ? 'active' : ''}`}
+              onClick={() => setActive('league')}
+            >
+              League
+            </div>
+          </nav>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
